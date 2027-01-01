@@ -131,10 +131,10 @@ def create_material(base_color=(1, 1, 1, 1), metalic=0.0, roughness=0.5):
         base_color.append(1)
 
     mat.use_nodes = True
-    node = mat.node_tree.nodes[0]
-    node.inputs[0].default_value = base_color
-    node.inputs[4].default_value = metalic
-    node.inputs[7].default_value = roughness
+    node = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    node.inputs['Base Color'].default_value = base_color
+    node.inputs['Metallic'].default_value = metalic
+    node.inputs['Roughness'].default_value = roughness
 
     return mat 
 
